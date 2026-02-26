@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Это Временно — Квиз о выгорании</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #F3EFE6;
+            color: #001D51;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+            font-weight: 400;
+        }
+
+        p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Header */
+        header {
+            padding-top: 2rem;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E8E3D9;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-family: 'Manrope', sans-serif;
+            color: #001D51;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #91A8D0;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .header-link {
+            color: #001D51;
+            text-decoration: none;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .header-link:hover {
+            background-color: #91A8D0;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://private-us-east-1.manuscdn.com/sessionFile/lIJ9GqCOCmEjkpNUpseORO/sandbox/CbdJBqMEUjuAkQQmIIiyvZ-img-1_1772113938000_na1fn_aGVyby1iYWNrZ3JvdW5k.png?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvbElKOUdxQ09DbUVqa3BOVXBzZU9STy9zYW5kYm94L0NiZEpCcU1FVWp1QWtRUW1JSWl5dlotaW1nLTFfMTc3MjExMzkzODAwMF9uYTFmbl9hR1Z5YnkxaVlXTnJaM0p2ZFc1ay5wbmc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vmJAQ1eGgR8dYcaJgV2SLV7fC8wUbgsSTrfNubVidoMNOB9DMA4dn7C72Q4sFjjYL6lpJcMm98e8c9Va5gbHUsILAkqSV28kkn8a1qDwtS~phuECvAxuveNjZvFZGYnm2SvU6UYrb07EFJ2wh6qK8pO48MLywd9u012z332T~o8-Q8~kEzkihKXdzvQORdxpNbuXHnAhafgJdJHQHP~X79WKrdRKliqsfeAtANHrZWHi1NWuYl8-Yea1P2QgI87T6cD2Q7TneMrD1EapMjkiVLsnN-SEgbwaRV2WGTEPwcUoxuhLqaqAmhKlBZHItq19SJUUIx22~fROzxOkzWJRhQ__');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            color: #001D51;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-text h1:hover {
+            color: #91A8D0;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.125rem;
+            color: #001D51;
+            max-width: 28rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-text .subtitle:hover {
+            color: #91A8D0;
+        }
+
+        .hero-text .description {
+            font-size: 1rem;
+            color: #001D51;
+            opacity: 0.8;
+            max-width: 28rem;
+        }
+
+        .hero-visual {
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-visual {
+                display: flex;
+            }
+        }
+
+        .wave-svg {
+            width: 100%;
+            height: 24rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wave-svg:hover {
+            filter: drop-shadow(0 0 10px #91A8D0);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: #001D51;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #91A8D0;
+            color: #001D51;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(145, 168, 208, 0.3);
+        }
+
+        /* Divider */
+        .wave-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #91A8D0, transparent);
+            margin: 3rem 0;
+            cursor: pointer;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #001D51;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .section-title:hover {
+            color: #91A8D0;
+        }
+
+        /* Expandable Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .info-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .info-card {
+            background: white;
+            border: 2px solid #E8E3D9;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: #91A8D0;
+            box-shadow: 0 4px 12px rgba(145, 168, 208, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-title {
+            font-weight: 500;
+            color: #001D51;
+            margin: 0;
+        }
+
+        .card-toggle {
+            font-size: 1.5rem;
+            color: #91A8D0;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .info-card.expanded .card-toggle {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #001D51;
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .info-card.expanded .card-content {
+            max-height: 500px;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E8E3D9;
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        .quiz-screen {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 29, 81, 0.1);
+        }
+
+        .quiz-progress {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background-color: #E8E3D9;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #91A8D0;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: #001D51;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+        }
+
+        .quiz-question h3 {
+            margin-bottom: 1.5rem;
+            color: #001D51;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            padding: 1rem;
+            border: 2px solid #E8E3D9;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #F3EFE6;
+        }
+
+        .quiz-option:hover {
+            border-color: #91A8D0;
+            background-color: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .quiz-option input[type="radio"] {
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            cursor: pointer;
+            accent-color: #91A8D0;
+        }
+
+        .quiz-option label {
+            cursor: pointer;
+            flex: 1;
+            color: #001D51;
+            font-weight: 300;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: space-between;
+        }
+
+        .btn-quiz {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #91A8D0;
+            background-color: transparent;
+            color: #001D51;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-quiz:hover:not(:disabled) {
+            background-color: #91A8D0;
+            color: #001D51;
+            transform: translateY(-2px);
+        }
+
+        .btn-quiz:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            background-color: #001D51;
+            color: white;
+            border-color: #001D51;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background-color: #91A8D0;
+            border-color: #91A8D0;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .results-score {
+            font-size: 4rem;
+            font-weight: 300;
+            color: #91A8D0;
+            margin: 1rem 0;
+        }
+
+        .results-message {
+            font-size: 1.25rem;
+            color: #001D51;
+            margin: 1.5rem 0;
+        }
+
+        .results-description {
+            font-size: 1rem;
+            color: #001D51;
+            opacity: 0.8;
+            margin: 1rem 0 2rem;
+            line-height: 1.6;
+        }
+
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-restart {
+            padding: 0.75rem 2rem;
+            background-color: #001D51;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-restart:hover {
+            background-color: #91A8D0;
+            color: #001D51;
+            transform: translateY(-2px);
+        }
+
+        .btn-share {
+            padding: 0.75rem 2rem;
+            background-color: #91A8D0;
+            color: #001D51;
+            border: 2px solid #91A8D0;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-share:hover {
+            background-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            padding: 0.75rem 2rem;
+            background-color: #F3EFE6;
+            color: #001D51;
+            border: 2px solid #E8E3D9;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            border-color: #91A8D0;
+            background-color: white;
+            transform: translateY(-2px);
+        }
+
+        .share-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 0.5rem 1rem;
+            background-color: #F3EFE6;
+            color: #001D51;
+            border: 1px solid #E8E3D9;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background-color: #91A8D0;
+            color: white;
+            border-color: #91A8D0;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #E8E3D9;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .footer-section h4 {
+            color: #001D51;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section h4:hover {
+            color: #91A8D0;
+        }
+
+        .footer-section p {
+            font-size: 0.875rem;
+            color: #001D51;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section p:hover {
+            color: #91A8D0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.875rem;
+            color: #91A8D0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 300;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #001D51;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #E8E3D9;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 1rem;
+            color: #001D51;
+            font-style: italic;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom p:hover {
+            color: #91A8D0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #001D51;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 29, 81, 0.3);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .quiz-screen {
+                padding: 1.5rem;
+            }
+
+            .header-links {
+                gap: 0.5rem;
+            }
+
+            .header-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo" onclick="scrollToTop()">Это Временно</div>
+            <div class="header-links">
+                <a class="header-link" onclick="scrollToQuiz()">Квиз</a>
+                <a class="header-link" onclick="scrollToInfo()">Информация</a>
+                <a class="header-link" onclick="scrollToFooter()">Контакты</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <h1 onclick="showToast('Проверь себя на выгорание прямо сейчас!')">Проверь себя на выгорание</h1>
+                        <p class="subtitle" onclick="scrollToQuiz()">Интерактивный квиз от проекта «Это Временно»</p>
+                        <p class="description">Узнай, на каком уровне выгорания ты находишься прямо сейчас. Это займет всего 2 минуты.</p>
+                        <button class="cta-button" onclick="scrollToQuiz()">Начать квиз</button>
+                    </div>
+
+                    <div class="hero-visual">
+                        <svg class="wave-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" onclick="showToast('Волны спокойствия 🌊')">
+                            <path d="M 50 200 Q 100 150, 150 200 T 250 200 T 350 200" stroke="#91A8D0" stroke-width="2" fill="none" opacity="0.6"/>
+                            <path d="M 50 240 Q 100 190, 150 240 T 250 240 T 350 240" stroke="#91A8D0" stroke-width="1.5" fill="none" opacity="0.4"/>
+                            <path d="M 50 160 Q 100 110, 150 160 T 250 160 T 350 160" stroke="#001D51" stroke-width="1" fill="none" opacity="0.3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="container">
+        <div class="wave-divider" onclick="showToast('Переходим дальше! ✨')"></div>
+    </div>
+
+    <!-- Info Section -->
+    <section id="infoSection">
+        <div class="container">
+            <h2 class="section-title" onclick="showToast('Узнай больше о выгорании 📚')">Признаки выгорания</h2>
+            <div class="info-cards">
+                <div class="info-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="card-title">Физические симптомы</h3>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Постоянная усталость, головные боли, боли в спине, нарушения сна, слабость. Твоё тело подаёт сигналы, что ему нужен отдых.</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="card-title">Эмоциональные симптомы</h3>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Раздражительность, апатия, тревога, депрессия, чувство беспомощности. Эмоции становятся нестабильными и сложными для управления.</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="card-title">Когнитивные симптомы</h3>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Проблемы с концентрацией, забывчивость, снижение творческих способностей, сложность в принятии решений. Мозг перегружен информацией.</p>
+                    </div>
+                </div>
+
+                <div class="info-card" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="card-title">Поведенческие симптомы</h3>
+                        <span class="card-toggle">▼</span>
+                    </div>
+                    <div class="card-content">
+                        <p>Изоляция от друзей, пропуски занятий, прокрастинация, увеличение потребления кофе или других стимуляторов. Ты меняешь свои привычки.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="container">
+        <div class="wave-divider" onclick="showToast('Готов к квизу? 🚀')"></div>
+    </div>
+
+    <!-- Quiz Section -->
+    <section id="quizSection">
+        <div class="container">
+            <h2 class="section-title" onclick="showToast('Начни квиз и узнай свой уровень выгорания')">Тест на выгорание</h2>
+            <div class="quiz-container">
+                <div id="quizContent" class="quiz-screen"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footerSection">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4 onclick="showToast('Это Временно - проект о ментальном здоровье студентов')">Это Временно</h4>
+                    <p onclick="showToast('Подкаст и журнал о ментальном здоровье студентов')">Подкаст и журнал о ментальном здоровье студентов</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 onclick="showToast('Следи за нами в социальных сетях 📱')">Следи за нами</h4>
+                    <div class="footer-links">
+                        <a onclick="window.open('https://t.me', '_blank'); showToast('Переходим в Telegram! 📱')">Telegram</a>
+                        <a onclick="window.open('https://instagram.com', '_blank'); showToast('Переходим в Instagram! 📱')">Instagram</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 onclick="showToast('Свяжись с нами 💌')">Контакты</h4>
+                    <p onclick="copyEmail()">hello@etovremennno.ru</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p onclick="showToast('Помни: ты не один в этом путешествии 💙')">Ты не обязан справляться идеально. Это временно.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            {
+                question: "Как часто ты чувствуешь усталость, даже после отдыха?",
+                options: [
+                    { text: "Никогда", score: 0 },
+                    { text: "Иногда (1-2 раза в неделю)", score: 1 },
+                    { text: "Часто (3-4 раза в неделю)", score: 2 },
+                    { text: "Постоянно", score: 3 }
+                ]
+            },
+            {
+                question: "Испытываешь ли ты потерю мотивации к учебе?",
+                options: [
+                    { text: "Нет, я мотивирован", score: 0 },
+                    { text: "Иногда теряю интерес", score: 1 },
+                    { text: "Часто не хочу заниматься", score: 2 },
+                    { text: "Полностью потерял мотивацию", score: 3 }
+                ]
+            },
+            {
+                question: "Как часто ты испытываешь тревогу или панику?",
+                options: [
+                    { text: "Редко или никогда", score: 0 },
+                    { text: "Иногда перед экзаменами", score: 1 },
+                    { text: "Часто в течение дня", score: 2 },
+                    { text: "Постоянно, даже без причины", score: 3 }
+                ]
+            },
+            {
+                question: "Сколько часов ты спишь в среднем?",
+                options: [
+                    { text: "7-9 часов", score: 0 },
+                    { text: "5-7 часов", score: 1 },
+                    { text: "4-5 часов", score: 2 },
+                    { text: "Менее 4 часов", score: 3 }
+                ]
+            },
+            {
+                question: "Как часто ты пропускаешь занятия или дедлайны?",
+                options: [
+                    { text: "Никогда", score: 0 },
+                    { text: "Редко (1-2 раза в семестр)", score: 1 },
+                    { text: "Иногда (несколько раз в месяц)", score: 2 },
+                    { text: "Часто", score: 3 }
+                ]
+            },
+            {
+                question: "Чувствуешь ли ты отчуждение от друзей и социальной жизни?",
+                options: [
+                    { text: "Нет, я активен социально", score: 0 },
+                    { text: "Иногда хочу побыть один", score: 1 },
+                    { text: "Часто избегаю общения", score: 2 },
+                    { text: "Полностью изолировался", score: 3 }
+                ]
+            },
+            {
+                question: "Как часто ты испытываешь физические симптомы (головные боли, боли в спине)?",
+                options: [
+                    { text: "Никогда", score: 0 },
+                    { text: "Иногда", score: 1 },
+                    { text: "Часто", score: 2 },
+                    { text: "Постоянно", score: 3 }
+                ]
+            },
+            {
+                question: "Чувствуешь ли ты, что ты не справляешься с требованиями учебы?",
+                options: [
+                    { text: "Нет, я справляюсь хорошо", score: 0 },
+                    { text: "Иногда сложновато", score: 1 },
+                    { text: "Часто чувствую себя неадекватным", score: 2 },
+                    { text: "Постоянно чувствую себя неудачником", score: 3 }
+                ]
+            },
+            {
+                question: "Как часто ты думаешь о том, чтобы бросить учебу?",
+                options: [
+                    { text: "Никогда", score: 0 },
+                    { text: "Редко", score: 1 },
+                    { text: "Иногда", score: 2 },
+                    { text: "Часто", score: 3 }
+                ]
+            },
+            {
+                question: "Чувствуешь ли ты поддержку от семьи и друзей?",
+                options: [
+                    { text: "Да, полностью поддерживают", score: 0 },
+                    { text: "Частично", score: 1 },
+                    { text: "Мало поддержки", score: 2 },
+                    { text: "Чувствую себя совсем одиноким", score: 3 }
+                ]
+            }
+        ];
+
+        const resultMessages = [
+            {
+                range: [0, 5],
+                title: "Ты в порядке! 🌟",
+                message: "Уровень выгорания: Минимальный",
+                description: "Похоже, ты хорошо справляешься со стрессом и нагрузками. Продолжай в том же духе, но не забывай про отдых и самопомощь. Даже если сейчас всё хорошо, помни о важности баланса."
+            },
+            {
+                range: [6, 12],
+                title: "Внимание! ⚠️",
+                message: "Уровень выгорания: Средний",
+                description: "Ты начинаешь чувствовать признаки выгорания. Это хороший момент, чтобы остановиться и позаботиться о себе. Попробуй: улучшить сон, найти хобби, поговорить с друзьями или психологом."
+            },
+            {
+                range: [13, 20],
+                title: "Пора действовать! 🔴",
+                message: "Уровень выгорания: Высокий",
+                description: "Ты явно переживаешь выгорание. Это серьёзный сигнал, что нужны перемены. Рекомендуем: поговорить с психологом, взять перерыв в учебе, пересмотреть свои приоритеты. Ты не один в этом."
+            },
+            {
+                range: [21, 30],
+                title: "Критическое состояние! 🆘",
+                message: "Уровень выгорания: Критический",
+                description: "Ты в состоянии сильного выгорания. Это требует немедленного внимания. Обратись к психологу, врачу или доверенному взрослому. Твоё здоровье важнее любых оценок. Это временно, и ты сможешь восстановиться."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let totalScore = 0;
+        let answers = [];
+
+        function initQuiz() {
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const question = quizData[currentQuestion];
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+
+            let html = `
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="progress-text">Вопрос ${currentQuestion + 1} из ${quizData.length}</div>
+                </div>
+
+                <div class="quiz-question">
+                    <h3>${question.question}</h3>
+                    <div class="quiz-options">
+            `;
+
+            question.options.forEach((option, index) => {
+                html += `
+                    <label class="quiz-option">
+                        <input type="radio" name="answer" value="${index}" onchange="selectAnswer(${index})">
+                        <label>${option.text}</label>
+                    </label>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+
+                <div class="quiz-buttons">
+                    <button class="btn-quiz" onclick="previousQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>← Назад</button>
+                    <button class="btn-quiz btn-next" onclick="nextQuestion()" id="nextBtn" disabled>Далее →</button>
+                </div>
+            `;
+
+            document.getElementById('quizContent').innerHTML = html;
+        }
+
+        function selectAnswer(index) {
+            const question = quizData[currentQuestion];
+            answers[currentQuestion] = index;
+            totalScore += question.options[index].score;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            let resultData = resultMessages[0];
+            
+            for (let result of resultMessages) {
+                if (totalScore >= result.range[0] && totalScore <= result.range[1]) {
+                    resultData = result;
+                    break;
+                }
+            }
+
+            let html = `
+                <div class="results-screen">
+                    <div class="results-icon">${resultData.title.split(' ')[resultData.title.split(' ').length - 1]}</div>
+                    <h2>${resultData.title.split(' ').slice(0, -1).join(' ')}</h2>
+                    <div class="results-score">${totalScore}/30</div>
+                    <div class="results-message">${resultData.message}</div>
+                    <div class="results-description">${resultData.description}</div>
+                    
+                    <div class="results-buttons">
+                        <button class="btn-restart" onclick="restartQuiz()">Пройти квиз снова</button>
+                        <button class="btn-share" onclick="toggleShareOptions()">Поделиться результатом</button>
+                        <button class="btn-save" onclick="saveResults()">Сохранить результат</button>
+                    </div>
+                    
+                    <div id="shareOptions" class="share-options" style="display: none;">
+                        <button class="share-btn" onclick="shareToTelegram('Я прошел квиз на выгорание! Мой результат: ${totalScore}/30')">Telegram</button>
+                        <button class="share-btn" onclick="shareToWhatsApp('Я прошел квиз на выгорание! Мой результат: ${totalScore}/30')">WhatsApp</button>
+                        <button class="share-btn" onclick="copyShareLink('Я прошел квиз на выгорание! Мой результат: ${totalScore}/30')">Копировать ссылку</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('quizContent').innerHTML = html;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            totalScore = 0;
+            answers = [];
+            renderQuestion();
+        }
+
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+
+        function scrollToQuiz() {
+            document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToInfo() {
+            document.getElementById('infoSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToFooter() {
+            document.getElementById('footerSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleShareOptions() {
+            const shareOptions = document.getElementById('shareOptions');
+            shareOptions.style.display = shareOptions.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function shareToTelegram(text) {
+            const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            showToast('Переходим в Telegram! 📱');
+        }
+
+        function shareToWhatsApp(text) {
+            const url = `https://wa.me/?text=${encodeURIComponent(text + ' ' + window.location.href)}`;
+            window.open(url, '_blank');
+            showToast('Переходим в WhatsApp! 📱');
+        }
+
+        function copyShareLink(text) {
+            const fullText = text + '\n' + window.location.href;
+            navigator.clipboard.writeText(fullText).then(() => {
+                showToast('Результат скопирован в буфер обмена! 📋');
+            });
+        }
+
+        function saveResults() {
+            const results = {
+                score: totalScore,
+                date: new Date().toLocaleString('ru-RU'),
+                answers: answers
+            };
+            localStorage.setItem('quizResults', JSON.stringify(results));
+            showToast('Результат сохранён! 💾');
+        }
+
+        function copyEmail() {
+            navigator.clipboard.writeText('hello@etovremennno.ru');
+            showToast('Email скопирован в буфер обмена! 📋');
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        window.addEventListener('load', initQuiz);
+    </script>
+</body>
+</html>
